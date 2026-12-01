@@ -1,0 +1,28 @@
+#
+# ~/.bashrc
+#
+
+# If not running interactively, don't do anything
+[[ $- != *i* ]] && return
+
+alias ls='ls --color=auto'
+alias grep='grep --color=auto'
+PS1='[\u@\h \W]\$ '
+
+
+# new terminal info
+battery_pct=$(upower -i /org/freedesktop/UPower/devices/DisplayDevice | awk '/percentage:/ {print $2}')
+plug_icon=""
+
+for supply in /sys/class/power_supply/*; do
+  if [[ -r "$supply/online" ]] && [[ "$(cat "$supply/online")" == "1" ]]; then
+    plug_icon=" ⚡"
+    break
+  fi
+done
+
+printf '%s  Battery: %s%s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$battery_pct" "$plug_icon"
+
+
+alias whatmypowerlol='upower -i /org/freedesktop/UPower/devices/DisplayDevice | grep percentage'
+
