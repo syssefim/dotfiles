@@ -7,6 +7,9 @@ mako
 bluetui
 discord
 networkmanager
-
+grim
+slurp
+wl-clipboard
+claude-code
 
 
