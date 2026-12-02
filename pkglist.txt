@@ -4,4 +4,9 @@ hyprland
 kitty
 neovim
 mako
+bluetui
+discord
+networkmanager
+
+
 
