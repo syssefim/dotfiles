@@ -10,5 +10,30 @@ alias grep='grep --color=auto'
 PS1='[\u@\h \W]\$ '
 
 
-echo "$(date '+%Y-%m-%d %H:%M:%S')"
+# new terminal info
+battery_pct=$(upower -i /org/freedesktop/UPower/devices/DisplayDevice |
+  awk '/percentage:/ {gsub(/%/, "", $2); print $2; exit}')
 
+battery_icon="🔋"
+
+for supply in /sys/class/power_supply/*; do
+  if [[ -r "$supply/online" ]] && [[ "$(cat "$supply/online")" == "1" ]]; then
+    battery_icon="⚡"
+    break
+  fi
+done
+
+if [[ "$battery_pct" =~ ^[0-9]+$ ]] && (( battery_pct <= 10 )); then
+  battery_icon="🪫"
+fi
+
+printf '%s  Battery: %s%% %s\n' \
+  "$(date '+%Y-%m-%d %H:%M:%S')" "$battery_pct" "$battery_icon"
+
+
+alias whatmypowerlol='upower -i /org/freedesktop/UPower/devices/DisplayDevice | grep percentage'
+alias wifi='nmtui'
+alias bluetooth='bluetui'
+
+
+export PATH="$HOME/.local/bin:$PATH"

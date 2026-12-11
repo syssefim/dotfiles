@@ -1,6 +1,5 @@
 
 
-
 -- Refer to the wiki for more information.
 -- https://wiki.hypr.land/configuring/
 
@@ -32,7 +31,7 @@ hl.monitor({
 -- Set programs that you use
 local terminal = "kitty"
 local fileManager = "dolphin"
-local menu        = "hyprlauncher"
+local menu        = "fuzzel"
 
 
 -------------------
@@ -48,6 +47,17 @@ hl.on("hyprland.start", function ()
    --hl.exec_cmd(terminal)
    hl.exec_cmd("mako")
  end)
+
+
+
+-- wallpaper
+hl.on("hyprland.start", function()
+    hl.exec_cmd("hyprpaper")
+end)
+
+hl.on("hyprland.start", function()
+    hl.exec_cmd("waybar")
+end)
 
 
 
@@ -270,8 +280,8 @@ hl.device({
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
 -- Example binds, see https://wiki.hypr.land/configuring/core/binds/ for more
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(terminal))
-local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
+hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
+local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 --hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
@@ -329,6 +339,11 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 --screenshot
 hl.bind("Print", hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy --type image/png'))
 
+
+--firefox
+--hl.bind("SUPER + Return", hl.dsp.exec_cmd("firefox"))
+
+
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----
 --------------------------------
@@ -377,3 +392,10 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+
+
+
+
+
+
+
